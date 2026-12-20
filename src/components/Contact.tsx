@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import {
   Mail,
+  Phone,
   Copy,
   Check,
   Send,
@@ -12,7 +13,7 @@ import {
   ExternalLink,
   MessageSquare
 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Contact() {
@@ -57,45 +58,58 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-32 bg-slate-50/50 dark:bg-[#060912] transition-colors duration-300 overflow-hidden">
+    <section id="contact" className="relative py-20 sm:py-28 bg-slate-50/50 dark:bg-[#060912] transition-colors duration-300 overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
-        
+
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16 sm:mb-20">
+        <div className="flex flex-col items-center text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Connect &amp; Collaborate</span>
           </div>
           <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight">
-            Let&apos;s Build the Future of <span className="bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-600 dark:from-indigo-400 dark:via-sky-300 dark:to-cyan-300 bg-clip-text text-transparent">Compute &amp; Software</span>
+            Let&apos;s Build the Future of <span className="bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-600 dark:from-indigo-400 dark:via-sky-300 dark:to-cyan-300 bg-clip-text text-transparent">Silicon &amp; Intelligent Systems</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl font-normal leading-relaxed">
-            Open to hardware engineering (VLSI/RTL), software development, DSA problem solving, internships, and technical collaborations.
+            Open to VLSI/RTL design, embedded robotics, machine learning projects, internships, and technical collaborations.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column: Direct Contact & Info (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
-            
-            {/* Quick Email Copy Card */}
+
+            {/* Quick Email & Phone Card */}
             <div className="rounded-3xl glass-panel p-6 sm:p-8 shadow-xl glass-panel-hover">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white">Direct Email</h3>
+                  <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white">Direct Contact</h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">Direct response within 24 hours</p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] mb-4">
-                <span className="text-xs text-slate-500 dark:text-slate-400 block mb-1">Email Address:</span>
-                <span className="font-mono text-sm sm:text-base font-semibold text-slate-900 dark:text-white break-all">
-                  {personalInfo.email}
-                </span>
+              <div className="space-y-3 mb-4">
+                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06]">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 block mb-0.5">Email Address:</span>
+                  <span className="font-mono text-sm sm:text-base font-semibold text-slate-900 dark:text-white break-all">
+                    {personalInfo.email}
+                  </span>
+                </div>
+
+                <a
+                  href={personalInfo.phoneHref}
+                  className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.06] border border-slate-200 dark:border-white/[0.06] transition"
+                >
+                  <Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                  <div>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Phone:</span>
+                    <span className="font-mono text-sm font-semibold text-slate-900 dark:text-white">{personalInfo.phone}</span>
+                  </div>
+                </a>
               </div>
 
               <button
@@ -105,7 +119,7 @@ export default function Contact() {
                 {copied ? (
                   <>
                     <Check className="w-4 h-4 text-emerald-300" />
-                    <span>Copied to Clipboard! 🎉</span>
+                    <span>Copied to Clipboard!</span>
                   </>
                 ) : (
                   <>
@@ -117,9 +131,9 @@ export default function Contact() {
             </div>
 
             {/* Social & Location Card */}
-            <div className="rounded-3xl glass-panel p-6 sm:p-8 shadow-xl glass-panel-hover space-y-4">
+            <div className="rounded-3xl glass-panel p-6 sm:p-8 shadow-xl glass-panel-hover space-y-3.5">
               <h4 className="font-heading font-bold text-base text-slate-900 dark:text-white mb-2">
-                Professional Networks
+                Professional &amp; Coding Profiles
               </h4>
 
               <a
@@ -158,9 +172,27 @@ export default function Contact() {
                 <ExternalLink className="w-4 h-4 text-slate-400 dark:text-slate-500 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition" />
               </a>
 
+              <a
+                href={personalInfo.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-slate-200 dark:border-white/[0.06] hover:border-amber-400/40 transition group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                    <LeetCodeIcon className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-semibold text-slate-900 dark:text-white block">LeetCode Profile</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">leetcode.com/u/satya_eesa</span>
+                  </div>
+                </div>
+                <ExternalLink className="w-4 h-4 text-slate-400 dark:text-slate-500 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition" />
+              </a>
+
               <div className="pt-2 flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-mono">
                 <MapPin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                <span>IIIT Sri City, Andhra Pradesh, India</span>
+                <span>{personalInfo.location}</span>
               </div>
             </div>
 
@@ -175,7 +207,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-heading font-bold text-xl text-slate-900 dark:text-white">Send a Message</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Inquire about internships, hardware projects, or collaborations</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Inquire about internships, VLSI projects, robotics, or collaborations</p>
                 </div>
               </div>
 
@@ -230,7 +262,7 @@ export default function Contact() {
                       required
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      placeholder="VLSI Internship Opportunity / Hardware Discussion"
+                      placeholder="VLSI Internship / Robotics Collaboration / ML Discussion"
                       className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-300 dark:border-white/[0.08] focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 transition"
                     />
                   </div>
@@ -244,7 +276,7 @@ export default function Contact() {
                       required
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Hi Satya, I came across your portfolio and your 8-bit ALU project..."
+                      placeholder="Hi Satya, I checked out your self-balancing robot and VLSI ALU projects..."
                       className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-300 dark:border-white/[0.08] focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 transition resize-none"
                     />
                   </div>

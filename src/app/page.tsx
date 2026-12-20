@@ -5,6 +5,7 @@ import Hero from '../components/Hero';
 import About from '../components/About';
 import Skills from '../components/Skills';
 import Projects from '../components/Projects';
+import Experience from '../components/Experience';
 import Education from '../components/Education';
 import Achievements from '../components/Achievements';
 import Contact from '../components/Contact';
@@ -19,28 +20,31 @@ export default function Home() {
       {/* Floating Modern Glass Navbar */}
       <Navbar />
 
-      {/* Charismatic Hero Section */}
+      {/* Hero Section */}
       <Hero />
 
-      {/* About: Silicon Architect Dossier & Bento Story */}
+      {/* About, Academic Snapshot & Ongoing VLSI Project */}
       <About />
 
-      {/* Technical Arsenal & RTL Pipeline */}
+      {/* Technical Skills & Engineering Workflow */}
       <Skills />
 
-      {/* Featured Hardware Projects with Embedded Silicon Lab */}
+      {/* Latest Projects: ALU, Self-Balancing Robot, Rover & Deep Learning */}
       <Projects />
 
-      {/* Academic Trajectory & Scholastic Rigor */}
+      {/* Leadership & Campus Experience */}
+      <Experience />
+
+      {/* Academic Trajectory & Coursework */}
       <Education />
 
-      {/* Competitive Merit & Recognitions */}
+      {/* Certifications & Achievements */}
       <Achievements />
 
       {/* Contact & Collaboration Hub */}
       <Contact />
 
-      {/* Modern Footer */}
+      {/* Footer */}
       <Footer />
     </main>
   );

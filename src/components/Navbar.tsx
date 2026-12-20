@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Cpu, Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './Icons';
 import ThemeToggle from './ThemeToggle';
 import { personalInfo } from '../data/portfolioData';
 
@@ -10,9 +10,9 @@ const navLinks = [
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Silicon Lab', href: '#silicon-lab' },
+  { name: 'Experience', href: '#experience' },
   { name: 'Education', href: '#education' },
-  { name: 'Achievements', href: '#achievements' },
+  { name: 'Certifications', href: '#achievements' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -25,7 +25,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      const sections = ['home', 'about', 'skills', 'projects', 'silicon-lab', 'education', 'achievements', 'contact'];
+      const sections = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'achievements', 'contact'];
       const scrollPosition = window.scrollY + 180;
 
       for (const section of sections) {
@@ -75,14 +75,14 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-1 bg-slate-100/70 dark:bg-white/[0.02] p-1 rounded-xl border border-slate-200/80 dark:border-white/[0.04]">
+          <div className="hidden lg:flex items-center gap-0.5 bg-slate-100/70 dark:bg-white/[0.02] p-1 rounded-xl border border-slate-200/80 dark:border-white/[0.04]">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace('#', '');
               return (
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`relative px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 ${
+                  className={`relative px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 ${
                     isActive
                       ? 'text-slate-900 dark:text-white bg-white dark:bg-white/[0.08] shadow-sm'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/[0.04]'
@@ -98,7 +98,7 @@ export default function Navbar() {
           </div>
 
           {/* Right Action Buttons */}
-          <div className="hidden sm:flex items-center gap-2">
+          <div className="hidden sm:flex items-center gap-1.5">
             <ThemeToggle />
 
             <a
@@ -118,6 +118,15 @@ export default function Navbar() {
               className="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition border border-transparent hover:border-slate-200 dark:hover:border-white/[0.08]"
             >
               <LinkedinIcon className="w-4 h-4 fill-current" />
+            </a>
+            <a
+              href={personalInfo.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LeetCode Profile"
+              className="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition border border-transparent hover:border-slate-200 dark:hover:border-white/[0.08]"
+            >
+              <LeetCodeIcon className="w-4 h-4" />
             </a>
 
             <a
@@ -162,12 +171,13 @@ export default function Navbar() {
               </a>
             ))}
             <div className="pt-3 mt-2 border-t border-slate-200 dark:border-white/[0.08] flex items-center justify-between">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 <a
                   href={personalInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                  aria-label="GitHub"
                 >
                   <GithubIcon className="w-4 h-4 fill-current" />
                 </a>
@@ -176,8 +186,18 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2 text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400"
+                  aria-label="LinkedIn"
                 >
                   <LinkedinIcon className="w-4 h-4 fill-current" />
+                </a>
+                <a
+                  href={personalInfo.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400"
+                  aria-label="LeetCode"
+                >
+                  <LeetCodeIcon className="w-4 h-4" />
                 </a>
               </div>
               <a
@@ -187,7 +207,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white"
               >
-                Download Resume
+                Resume PDF
               </a>
             </div>
           </div>

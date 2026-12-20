@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "../components/ThemeProvider";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -30,32 +31,35 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://satya-vlsi-portfolio.vercel.app"),
-  title: "Satya Eesa | Hardware Engineer, DSA & Aspiring Web Developer",
+  metadataBase: new URL("https://satya-new-portfolio.vercel.app"),
+  title: "Satya Eesa | VLSI & RTL Design, Embedded Robotics & Deep Learning",
   description:
-    "Official portfolio of Satya Eesa, Electronics & Communication Engineering undergraduate at IIIT Sri City. Specializing in Digital VLSI & RTL Design, C++ Data Structures & Algorithms (DSA), and exploring modern web development.",
+    "Portfolio of Satya Eesa, B.Tech ECE undergraduate at IIIT Sri City (CGPA 9.05/10). Featuring Verilog RTL design, closed-loop PID robotics, autonomous rovers, TensorFlow/Keras deep learning benchmarks, leadership, and certifications.",
   keywords: [
     "Satya Eesa",
-    "Hardware Engineer",
-    "VLSI Portfolio",
+    "IIIT Sri City",
+    "VLSI Design",
     "RTL Design",
     "Verilog HDL",
-    "Data Structures and Algorithms",
-    "DSA",
-    "C++ Problem Solving",
-    "Embedded Systems",
-    "IIIT Sri City",
-    "Vivado",
+    "Icarus Verilog",
     "GTKWave",
-    "Web Development Foundations"
+    "Xilinx Vivado",
+    "ESP32-S3",
+    "Self-Balancing Robot",
+    "PID Control",
+    "Autonomous Rover",
+    "Deep Learning",
+    "TensorFlow",
+    "Keras",
+    "MobileNetV2"
   ],
-  authors: [{ name: "Satya Eesa", url: "https://satya-vlsi-portfolio.vercel.app" }],
+  authors: [{ name: "Satya Eesa", url: "https://satya-new-portfolio.vercel.app" }],
   creator: "Satya Eesa",
   openGraph: {
-    title: "Satya Eesa | Hardware Engineer, DSA & Aspiring Web Developer",
+    title: "Satya Eesa | VLSI & RTL Design, Embedded Robotics & Deep Learning",
     description:
-      "Undergraduate engineer at IIIT Sri City specializing in digital VLSI & RTL design, C++ algorithmic problem-solving foundations, and exploring web development.",
-    url: "https://satya-vlsi-portfolio.vercel.app",
+      "B.Tech ECE undergraduate at IIIT Sri City (CGPA 9.05/10) building digital VLSI architectures, embedded robotics with PID control, and applied deep learning models.",
+    url: "https://satya-new-portfolio.vercel.app",
     siteName: "Satya Eesa Portfolio",
     images: [
       {
@@ -72,8 +76,6 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
   },
 };
-
-import { ThemeProvider } from "../components/ThemeProvider";
 
 export default function RootLayout({
   children,

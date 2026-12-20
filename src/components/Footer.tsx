@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Cpu, Mail, ArrowUp } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { Cpu, Mail, Phone, ArrowUp } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Footer() {
@@ -14,7 +14,7 @@ export default function Footer() {
     <footer className="relative bg-slate-100/80 dark:bg-[#05070e] border-t border-slate-200 dark:border-white/[0.08] pt-16 pb-12 transition-colors duration-300 overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-slate-200 dark:border-white/[0.08] items-center justify-between">
-          
+
           {/* Left Brand */}
           <div className="md:col-span-6 flex flex-col gap-2">
             <div className="flex items-center gap-3">
@@ -26,12 +26,12 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mt-1 font-normal leading-relaxed">
-              Electronics &amp; Communication Engineering undergraduate at IIIT Sri City. Engineering across digital silicon (VLSI &amp; RTL), C++ Data Structures &amp; Algorithms, and modern web platforms.
+              B.Tech ECE undergraduate at IIIT Sri City (CGPA: 9.05/10). Focused on digital VLSI &amp; RTL design, embedded robotics &amp; PID control, and applied deep learning.
             </p>
           </div>
 
           {/* Right Links & Socials */}
-          <div className="md:col-span-6 flex flex-wrap md:justify-end items-center gap-3">
+          <div className="md:col-span-6 flex flex-wrap md:justify-end items-center gap-2.5">
             <a
               href={personalInfo.github}
               target="_blank"
@@ -51,11 +51,27 @@ export default function Footer() {
               <LinkedinIcon className="w-4 h-4 fill-current" />
             </a>
             <a
+              href={personalInfo.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-2xl bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-400/40 hover:bg-slate-50 dark:hover:bg-white/[0.08] transition shadow-sm"
+              aria-label="LeetCode Profile"
+            >
+              <LeetCodeIcon className="w-4 h-4" />
+            </a>
+            <a
               href={`mailto:${personalInfo.email}`}
               className="p-3 rounded-2xl bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-indigo-400/40 hover:bg-slate-50 dark:hover:bg-white/[0.08] transition shadow-sm"
               aria-label="Email Satya"
             >
               <Mail className="w-4 h-4" />
+            </a>
+            <a
+              href={personalInfo.phoneHref}
+              className="p-3 rounded-2xl bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-400/40 hover:bg-slate-50 dark:hover:bg-white/[0.08] transition shadow-sm"
+              aria-label="Call Satya"
+            >
+              <Phone className="w-4 h-4" />
             </a>
             <button
               onClick={scrollToTop}
