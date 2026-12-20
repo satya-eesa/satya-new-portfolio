@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 :root {
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-plus-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --background: #f8fafc;
   --foreground: #0f172a;
   --glass-bg: rgba(255, 255, 255, 0.85);
