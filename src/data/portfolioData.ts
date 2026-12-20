@@ -32,7 +32,7 @@ export const personalInfo = {
   leetcode: 'https://leetcode.com/u/satya_eesa/',
 
   // File Paths (Files are located in the /public folder)
-  resumeUrl: '/resume/Satya_Eesa_Resume.pdf',
+  resumeUrl: '/resume/Satya_Eesa_Resume.pdf?v=2026-12-20',
   profileImage: '/images/Satya_sq_pic.png',
 
   availableForInternship: true,
